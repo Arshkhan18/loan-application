@@ -1,12 +1,12 @@
-package org.loanapplication.service;
+package org.loanapplication.user.service;
 
-import org.loanapplication.dto.request.CreateUserRequest;
-import org.loanapplication.dto.response.UserResponse;
-import org.loanapplication.entity.User;
-import org.loanapplication.exception.DuplicateEmailException;
-import org.loanapplication.exception.UserNotFoundException;
-import org.loanapplication.mapper.UserMapper;
-import org.loanapplication.repository.UserRepository;
+import org.loanapplication.user.dto.request.CreateUserRequest;
+import org.loanapplication.user.dto.response.UserResponse;
+import org.loanapplication.user.entity.User;
+import org.loanapplication.user.exception.DuplicateEmailException;
+import org.loanapplication.user.exception.UserNotFoundException;
+import org.loanapplication.user.mapper.UserMapper;
+import org.loanapplication.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,4 +1,4 @@
-package org.loanapplication.dto.response;
+package org.loanapplication.user.dto.response;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

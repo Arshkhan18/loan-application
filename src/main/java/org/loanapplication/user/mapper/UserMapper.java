@@ -1,8 +1,8 @@
-package org.loanapplication.mapper;
+package org.loanapplication.user.mapper;
 
-import org.loanapplication.dto.request.CreateUserRequest;
-import org.loanapplication.dto.response.UserResponse;
-import org.loanapplication.entity.User;
+import org.loanapplication.user.dto.request.CreateUserRequest;
+import org.loanapplication.user.dto.response.UserResponse;
+import org.loanapplication.user.entity.User;
 import org.springframework.stereotype.Component;
 
 @Component

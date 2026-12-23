@@ -1,4 +1,4 @@
-package org.loanapplication.dto.request;
+package org.loanapplication.user.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

@@ -1,8 +1,8 @@
-package org.loanapplication.controller;
+package org.loanapplication.user.controller;
 
-import org.loanapplication.dto.request.CreateUserRequest;
-import org.loanapplication.dto.response.UserResponse;
-import org.loanapplication.service.UserService;
+import org.loanapplication.user.dto.request.CreateUserRequest;
+import org.loanapplication.user.dto.response.UserResponse;
+import org.loanapplication.user.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

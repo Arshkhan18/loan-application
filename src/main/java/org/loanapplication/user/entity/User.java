@@ -1,4 +1,4 @@
-package org.loanapplication.entity;
+package org.loanapplication.user.entity;
 
 import jakarta.persistence.*;
 

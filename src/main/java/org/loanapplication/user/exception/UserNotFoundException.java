@@ -1,4 +1,4 @@
-package org.loanapplication.exception;
+package org.loanapplication.user.exception;
 
 public class UserNotFoundException extends RuntimeException {
 

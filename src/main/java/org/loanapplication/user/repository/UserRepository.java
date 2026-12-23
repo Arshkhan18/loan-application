@@ -1,6 +1,6 @@
-package org.loanapplication.repository;
+package org.loanapplication.user.repository;
 
-import org.loanapplication.entity.User;
+import org.loanapplication.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {
