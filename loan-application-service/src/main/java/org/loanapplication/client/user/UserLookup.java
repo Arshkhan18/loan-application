@@ -1,4 +1,4 @@
-package org.loanapplication.user.api;
+package org.loanapplication.client.user;
 
 public interface UserLookup {
 

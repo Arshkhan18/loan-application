@@ -9,8 +9,8 @@ import org.loanapplication.loan.exception.LoanNotFoundException;
 import org.loanapplication.loan.mapper.LoanMapper;
 import org.loanapplication.loan.repository.LoanApplicationRepository;
 
-import org.loanapplication.user.api.UserLookup;
-import org.loanapplication.user.api.UserSummary;
+import org.loanapplication.client.user.UserLookup;
+import org.loanapplication.client.user.UserSummary;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

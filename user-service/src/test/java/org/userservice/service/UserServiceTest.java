@@ -1,16 +1,16 @@
-package org.loanapplication.user.service;
+package org.userservice.service;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import org.loanapplication.user.dto.request.CreateUserRequest;
-import org.loanapplication.user.dto.response.UserResponse;
-import org.loanapplication.user.entity.User;
-import org.loanapplication.user.exception.DuplicateEmailException;
-import org.loanapplication.user.exception.UserNotFoundException;
-import org.loanapplication.user.mapper.UserMapper;
-import org.loanapplication.user.repository.UserRepository;
-import org.loanapplication.user.service.UserService;
+import org.userservice.dto.request.CreateUserRequest;
+import org.userservice.dto.response.UserResponse;
+import org.userservice.entity.User;
+import org.userservice.exception.DuplicateEmailException;
+import org.userservice.exception.UserNotFoundException;
+import org.userservice.mapper.UserMapper;
+import org.userservice.repository.UserRepository;
+import org.userservice.service.UserService;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
