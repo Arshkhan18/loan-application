@@ -1,5 +1,8 @@
 package org.loanapplication.loan.service;
 
+import org.loanapplication.client.user.UserLookup;
+import org.loanapplication.client.user.UserSummary;
+
 import org.loanapplication.loan.domain.LoanApprovalService;
 import org.loanapplication.loan.domain.LoanEligibilityContext;
 import org.loanapplication.loan.dto.request.CreateLoanRequest;
@@ -8,9 +11,6 @@ import org.loanapplication.loan.entity.LoanApplicationEntity;
 import org.loanapplication.loan.exception.LoanNotFoundException;
 import org.loanapplication.loan.mapper.LoanMapper;
 import org.loanapplication.loan.repository.LoanApplicationRepository;
-
-import org.loanapplication.client.user.UserLookup;
-import org.loanapplication.client.user.UserSummary;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,17 +37,19 @@ public class LoanApplicationService {
         this.userLookup = userLookup;
     }
 
-    @Transactional
     public LoanResponse applyForLoan(CreateLoanRequest request) {
 
-        UserSummary user = userLookup.getUserById(request.userId());
+        UserSummary user =
+                userLookup.getUserById(request.userId());
 
-        LoanApplicationEntity loan = loanMapper.toEntity(request);
+        LoanApplicationEntity loan =
+                loanMapper.toEntity(request);
 
-        LoanEligibilityContext context = new LoanEligibilityContext(
-                loan,
-                user.dateOfBirth()
-        );
+        LoanEligibilityContext context =
+                new LoanEligibilityContext(
+                        loan,
+                        user.dateOfBirth()
+                );
 
         loanApprovalService.evaluate(context);
 
@@ -67,7 +69,6 @@ public class LoanApplicationService {
         return loanMapper.toResponse(loan);
     }
 
-    @Transactional(readOnly = true)
     public List<LoanResponse> getLoansByUserId(Long userId) {
 
         userLookup.getUserById(userId);
