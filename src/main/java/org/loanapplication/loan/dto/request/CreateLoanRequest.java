@@ -38,6 +38,7 @@ public record CreateLoanRequest(
 
         @NotNull(message = "Loan tenure is required")
         @Positive(message = "Loan tenure must be positive")
+        @Max(value = 480, message = "Loan tenure cannot exceed 480 months")
         Integer tenureInMonths,
 
         @NotNull(message = "Employment type is required")
