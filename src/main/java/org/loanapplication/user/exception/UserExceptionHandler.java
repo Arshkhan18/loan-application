@@ -1,14 +1,14 @@
 package org.loanapplication.user.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
+
 import org.loanapplication.common.dto.ErrorResponse;
+import org.loanapplication.common.exception.ErrorResponseFactory;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class UserExceptionHandler {
@@ -18,7 +18,7 @@ public class UserExceptionHandler {
             DuplicateEmailException ex,
             HttpServletRequest request) {
 
-        return buildErrorResponse(
+        return ErrorResponseFactory.build(
                 HttpStatus.CONFLICT,
                 ex.getMessage(),
                 request.getRequestURI()
@@ -30,26 +30,10 @@ public class UserExceptionHandler {
             UserNotFoundException ex,
             HttpServletRequest request) {
 
-        return buildErrorResponse(
+        return ErrorResponseFactory.build(
                 HttpStatus.NOT_FOUND,
                 ex.getMessage(),
                 request.getRequestURI()
         );
-    }
-
-    private ResponseEntity<ErrorResponse> buildErrorResponse(
-            HttpStatus status,
-            String message,
-            String path) {
-
-        ErrorResponse response = new ErrorResponse(
-                status.value(),
-                status.getReasonPhrase(),
-                message,
-                path,
-                LocalDateTime.now()
-        );
-
-        return ResponseEntity.status(status).body(response);
     }
 }

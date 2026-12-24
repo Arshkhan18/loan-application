@@ -14,6 +14,9 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.loanapplication.common.dto.ErrorResponse;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -42,5 +45,18 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.badRequest().body(response);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleUnreadableMessage(
+            HttpMessageNotReadableException ex,
+            HttpServletRequest request) {
+
+        return ErrorResponseFactory.build(
+                HttpStatus.BAD_REQUEST,
+                "Invalid request body. Check JSON syntax, field types, "
+                        + "date formats and enum values.",
+                request.getRequestURI()
+        );
     }
 }

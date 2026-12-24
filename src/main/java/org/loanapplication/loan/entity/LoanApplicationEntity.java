@@ -9,6 +9,9 @@ import org.loanapplication.loan.enums.LoanType;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import org.loanapplication.loan.exception.LoanAlreadyEvaluatedException;
+import org.loanapplication.loan.exception.InvalidRejectionReasonException;
+
 @Entity
 @Table(name = "loan_applications")
 public class LoanApplicationEntity {
@@ -99,9 +102,7 @@ public class LoanApplicationEntity {
         ensurePending();
 
         if (reason == null || reason.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Rejection reason is required"
-            );
+            throw new InvalidRejectionReasonException();
         }
 
         this.status = LoanStatus.REJECTED;
@@ -111,9 +112,7 @@ public class LoanApplicationEntity {
     private void ensurePending() {
 
         if (this.status != LoanStatus.PENDING) {
-            throw new IllegalStateException(
-                    "Loan application has already been evaluated"
-            );
+            throw new LoanAlreadyEvaluatedException(this.status);
         }
     }
 
